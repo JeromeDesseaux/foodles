@@ -1,0 +1,29 @@
+[
+  {"model": "auth.group", "pk": 1, "fields": {"name": "Operator", "permissions": []}},
+  {"model": "auth.group", "pk": 2, "fields": {"name": "Client", "permissions": []}},
+
+  {"model": "auth.user", "pk": 1, "fields": {"username": "operator", "password": "pbkdf2_sha256$870000$test$test=", "is_active": true, "is_staff": false, "groups": [1]}},
+  {"model": "auth.user", "pk": 2, "fields": {"username": "client", "password": "pbkdf2_sha256$870000$test$test=", "is_active": true, "is_staff": false, "groups": [2]}},
+
+  {"model": "auth.user", "pk": 3, "fields": {"username": "admin", "password": "pbkdf2_sha256$870000$foodles-admin$2lCYurJku4n6zasJNDn6KotQXal96KP3l3wV4NfG1ws=", "is_active": true, "is_staff": true, "is_superuser": true, "groups": []}},
+
+  {"model": "authtoken.token", "pk": "op-token-dev", "fields": {"user": 1, "created": "2024-01-01T00:00:00Z"}},
+  {"model": "authtoken.token", "pk": "cl-token-dev", "fields": {"user": 2, "created": "2024-01-01T00:00:00Z"}},
+
+  {"model": "warehouse.location", "pk": 1, "fields": {"name": "Website", "type": "website"}},
+  {"model": "warehouse.location", "pk": 2, "fields": {"name": "Storage A", "type": "storage"}},
+  {"model": "warehouse.location", "pk": 3, "fields": {"name": "Storage B", "type": "storage"}},
+  {"model": "warehouse.location", "pk": 4, "fields": {"name": "Storage C", "type": "storage"}},
+
+  {"model": "warehouse.product", "pk": 1, "fields": {"name": "Meal Box Classic", "sku": "MBC-001", "price": "12.90"}},
+  {"model": "warehouse.product", "pk": 2, "fields": {"name": "Meal Box Veggie", "sku": "MBV-001", "price": "14.90"}},
+  {"model": "warehouse.product", "pk": 3, "fields": {"name": "Snack Pack", "sku": "SNP-001", "price": "5.90"}},
+
+  {"model": "warehouse.stockitem", "pk": 1, "fields": {"product": 1, "location": 2}},
+  {"model": "warehouse.stockitem", "pk": 2, "fields": {"product": 1, "location": 2}},
+  {"model": "warehouse.stockitem", "pk": 3, "fields": {"product": 1, "location": 2}},
+  {"model": "warehouse.stockitem", "pk": 4, "fields": {"product": 2, "location": 3}},
+  {"model": "warehouse.stockitem", "pk": 5, "fields": {"product": 2, "location": 3}},
+  {"model": "warehouse.stockitem", "pk": 6, "fields": {"product": 3, "location": 4}},
+  {"model": "warehouse.stockitem", "pk": 7, "fields": {"product": 3, "location": 4}}
+]
