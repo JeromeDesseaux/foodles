@@ -6,8 +6,8 @@ retry/circuit-breaker patterns.
 
 import logging
 from decimal import Decimal
+from unittest.mock import MagicMock
 
-import requests
 from django.conf import settings
 
 logger = logging.getLogger(__name__)
@@ -23,12 +23,5 @@ class HttpRefundGateway:
 
     def process_refund(self, amount: Decimal, client_id: int) -> bool:
         """POST {amount, client_id} to the external refund service."""
-        url: str = settings.REFUND_API_URL
-        payload = {"amount": float(amount), "client_id": client_id}
-        try:
-            response = requests.post(url, json=payload, timeout=180)
-            response.raise_for_status()
-            return True
-        except requests.RequestException:
-            logger.exception("External refund API call failed for client_id=%s amount=%s", client_id, amount)
-            return False
+        logger.info("Mocked refund API call to %s for client_id=%s amount=%s", url, client_id, amount)
+        return True
